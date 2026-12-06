@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5c842"><title>NyaOS — Linux, но не Linux.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{--accent:#e0ad18;--bright:#f4c83e;--pale:#fff0b8;--ink:#342b13;--muted:#887747}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background:#fffdf4;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 10%,#ffedab 0,transparent 35%),radial-gradient(ellipse at 90% 30%,#fff3c9 0,transparent 34%),radial-gradient(ellipse at 50% 100%,#ffefb9 0,transparent 40%),#fffdf4}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+nav{max-width:1160px;margin:auto;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-1px;font-size:21px;color:#c39312;text-decoration:none}.brand span{color:#443813}.brand img{width:38px;height:38px;object-fit:contain;border-radius:10px}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:800;color:#8b753a}.navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:#bd8e0b}.navlinks a.home-link{padding:9px 15px;border:1px solid #e8cf78;border-radius:999px;background:#fff9e6;color:#98720b}
+main{max-width:1160px;margin:auto;padding:56px 28px 80px}.hero{text-align:center;position:relative;padding:50px 0 60px}
+h1{font-family:'Caveat',cursive;font-size:clamp(88px,15vw,172px);line-height:.9;letter-spacing:-.035em;margin:28px 0 18px;font-weight:700;color:#d9a813;text-shadow:0 8px 34px #f4d66b66}
+.subtitle{font-size:clamp(17px,2.4vw,23px);font-weight:800;letter-spacing:-.6px;color:#68531c;margin:0}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 21px;border-radius:14px;text-decoration:none;font-size:13px;font-weight:800;transition:.2s}
+.primary{color:#3a2d0b;background:linear-gradient(135deg,#ffdf72,#eabb2d);box-shadow:0 10px 25px #d7ad3744}.primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px #d7ad3766}
+.secondary{color:#99740e;background:#fff;border:1px solid #f0d47a}.secondary:hover{transform:translateY(-3px);background:#fff9e6}
+.download-btn{color:#fff;background:linear-gradient(135deg,#d89a12,#b87d00);box-shadow:0 10px 25px #b87d0044;border:none}.download-btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #b87d0066}
+
+.view{display:none}.view.active{display:block}.hero.view.active{display:block}.window{max-width:850px;margin:4px auto 0;border:1px solid #ead58f;border-radius:22px;background:#fffefa;box-shadow:0 30px 80px #ad8b2926,0 4px 12px #c7a33b1c;overflow:hidden;transition:transform .35s}
+.window:hover{transform:translateY(-4px)}.wbar{height:45px;background:#fff5d5;border-bottom:1px solid #f0dfa9;display:flex;align-items:center;padding:0 17px;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:#e8c34f}.dot:nth-child(2){background:#e9a98b}.dot:nth-child(3){background:#c9b36b}
+.wtitle{margin:auto;font:11px 'DM Mono',monospace;color:#9d8644;transform:translateX(-22px)}
+.terminal{padding:24px 30px 25px;background:linear-gradient(135deg,#fff 0%,#fffdf5 100%);font:13px/1.9 'DM Mono',monospace;color:#65552c;min-height:170px}
+.term-line{white-space:pre-wrap;overflow-wrap:anywhere}.term-user{color:#a27b0d}.term-prompt{color:#c09213}.term-input{display:inline-block;min-width:40%;outline:none;border:0;background:transparent;color:#4e411e;font:inherit;caret-color:#c09213}
+.term-input::placeholder{color:#c6b98f}.term-hint{color:#b4a577;font-size:11px;margin-top:12px}.danger{color:#c26b30}.success{color:#a17c10}.progress-track{height:5px;background:#f4e9c2;border-radius:10px;margin:8px 0 12px;overflow:hidden}.progress-fill{height:100%;width:0;background:#e5b829;border-radius:10px;transition:width .25s}
+.section{margin:105px auto 0;max-width:850px}.section-head{text-align:center;margin-bottom:28px}.section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,54px);font-weight:700;letter-spacing:-1px;margin:10px 0;color:#4e401b}
+
+.info-title{font-family:'Caveat',cursive;font-size:clamp(60px,10vw,100px);font-weight:700;color:#d9a813;text-shadow:0 6px 24px #f4d66b44;margin:0;line-height:1}
+
+.developers{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.dev-card{padding:24px;border:1px solid #efdda0;background:#ffffffb8;border-radius:19px;display:flex;align-items:center;gap:16px;transition:.25s}.dev-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #b18b251b;border-color:#e5c65d}
+.dev-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:#fff0b8;color:#9d7608;font-size:21px;font-weight:900}
+.dev-card h3{font-family:'Cormorant Garamond',serif;margin:0 0 5px;font-size:21px;font-weight:700}.dev-card p{margin:0;color:#9a8856;font-size:12px}
+footer{max-width:1160px;margin:90px auto 0;padding:25px 28px 38px;border-top:1px solid #eee0b0;display:flex;justify-content:space-between;gap:15px;color:#a69565;font-size:11px}footer b{color:#aa8110}footer a{color:#a69565;text-decoration:none;font-weight:700}footer a:hover{color:#bd8e0b}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #e4b51f00}}@keyframes blink{50%{opacity:0}}
+.cursor{display:inline-block;width:8px;height:15px;background:#d4a91d;vertical-align:middle;animation:blink 1s steps(2) infinite}
+
+.screens{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.screen-card{margin:0;border:1px solid #efdda0;background:#ffffffb8;border-radius:19px;overflow:hidden;transition:.25s}
+.screen-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #b18b251b;border-color:#e5c65d}
+.screen-card img{display:block;width:100%;height:auto}
+
+@media(max-width:700px){nav{padding:20px;align-items:flex-start}.brand img{width:32px;height:32px}.navlinks{gap:10px;font-size:11px;flex-wrap:wrap;justify-content:flex-end}main{padding-top:25px}.hero{padding:45px 0}.terminal{padding:20px 16px;font-size:11px}.developers{grid-template-columns:1fr}.section{margin-top:75px}footer{flex-direction:column}.screens{grid-template-columns:1fr}}
+</style></head>
+<body><div class="grain"></div>
+<nav><a class="brand" href="#home"><img src="image.png" alt="Иконка NyaOS"><span>Nya</span>OS</a><div class="navlinks"><a class="home-link" href="#home">Домой</a><a href="#terminal">Терминал</a><a href="#info">Информация</a><a href="#developers">Разработчики</a></div></nav>
+<main>
+<section id="home" class="hero view active">
+<h1>NyaOS</h1><p class="subtitle">Linux, но не Linux.</p>
+<div class="actions"><a class="btn primary" href="#terminal">Открыть терминал </a><a class="btn download-btn" href="https://www.transfr.me/t/i23MemNvWCAP" target="_blank" rel="noopener">Скачать образ</a><a class="btn secondary" href="#info">Скриншоты</a><a class="btn secondary" href="#developers">Разработчики</a></div>
+</section>
+<section id="terminal" class="window view">
+<div class="wbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="wtitle">NyaDev — terminal</div></div>
+<div class="terminal" id="terminalOutput" aria-live="polite">
+<div class="term-line"><span class="term-user">user@NyaDev</span><span class="term-prompt"> ~ $ </span><input id="commandInput" class="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Команда терминала" placeholder=""></div>
+</div></section>
+
+<section id="info" class="section view">
+<div class="section-head"><h2 class="info-title">Скриншоты</h2></div>
+<div class="screens">
+<figure class="screen-card"><img src="screen.png" alt="Скриншот" loading="lazy"></figure>
+<figure class="screen-card"><img src="lockscreen.png" alt="Скриншот" loading="lazy"></figure>
+</div>
+</section>
+
+<section id="developers" class="section view"><div class="section-head"><h2>Разработчики</h2><p>Люди и проекты за NyaOS</p></div>
+<div class="developers">
+<div class="dev-card"><div class="dev-icon">N</div><div><h3>NyaDev</h3><p>NyaOS · разработчик</p></div></div>
+<div class="dev-card"><div class="dev-icon">C</div><div><h3>ChatGPT</h3><p>Site · помощник в создании сайта</p></div></div>
+</div></section>
+</main><footer><div><b>NyaOS</b> — Linux, но не Linux.</div><div><a href="https://www.transfr.me/t/i23MemNvWCAP" target="_blank" rel="noopener">Скачать образ</a> · made with care · 2026</div></footer>
+<script>
+(() => {
+ const views=[...document.querySelectorAll('main .view')];
+ function showView(id){
+  const target=document.getElementById(id);
+  if(!target || !target.classList.contains('view')) return;
+  views.forEach(view=>view.classList.toggle('active',view===target));
+  if(id==='terminal') setTimeout(()=>document.getElementById('commandInput').focus(),0);
+ }
+ document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   const id=link.getAttribute('href').slice(1);
+   if(document.getElementById(id)?.classList.contains('view')){
+    event.preventDefault();
+    showView(id);
+    history.replaceState(null,'','#'+id);
+   }
+  });
+ });
+ if(location.hash) showView(location.hash.slice(1));
+ const input=document.getElementById('commandInput');
+ const output=document.getElementById('terminalOutput');
+ let busy=false;
+ function line(text,cls=''){const el=document.createElement('div');el.className='term-line '+cls;el.textContent=text;output.insertBefore(el,input.parentElement);}
+ function promptLine(command){const el=document.createElement('div');el.className='term-line';const a=document.createElement('span');a.className='term-user';a.textContent='user@NyaDev';const b=document.createElement('span');b.className='term-prompt';b.textContent=' ~ $ ';el.append(a,b,document.createTextNode(command));output.insertBefore(el,input.parentElement);}
+ function resetPrompt(){input.value='';input.disabled=false;input.focus();busy=false;}
+ input.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||busy)return;
+  const command=input.value.trim();if(!command)return;
+  promptLine(command);input.value='';
+  if(command==='sudo rm -rf /'){
+   busy=true;input.disabled=true;
+   line('Выполняется очистка системы…','danger');
+   const track=document.createElement('div');track.className='progress-track';const fill=document.createElement('div');fill.className='progress-fill';track.append(fill);output.insertBefore(track,input.parentElement);
+   const files=['/boot/kernel.img','/etc/nyaos.conf','/usr/bin/tools','/home/user/projects','/var/log/system','/system/core'];
+   let i=0;
+   const timer=setInterval(()=>{
+    if(i<files.length){line('удаление '+files[i]+' ...','danger');fill.style.width=((i+1)/files.length*100)+'%';i++;}
+    else{clearInterval(timer);resetPrompt();}
+   },520);
+  }else if(command==='help'||command==='?'){
+   line('Доступные команды: help, neofetch, clear','success');resetPrompt();
+  }else if(command==='neofetch'){
+   line('NyaOS x86_64  |  kernel: nya-kernel','success');resetPrompt();
+  }else if(command==='clear'){
+   output.querySelectorAll('.term-line:not(:last-child), .term-hint, .progress-track').forEach(el=>el.remove());resetPrompt();
+  }else{line('Команда не найдена: '+command,'danger');resetPrompt();}
+ });
+})();
+</script></body></html>
